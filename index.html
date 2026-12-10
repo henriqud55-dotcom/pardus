@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pardus | Suplementos e Vestimentas</title>
 <meta name="description" content="Creatina em pastilha e bombom com proteína que cabem no bolso. Projeto acadêmico.">
-<link rel="stylesheet" href="style.css?v=20261210">
+<link rel="stylesheet" href="style.css?v=20261210-9">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -23,7 +23,9 @@
     </button>
 
     <nav class="menu" id="menu-principal" aria-label="Principal">
+      <a href="#inicio">Início</a>
       <a href="#quem-somos" class="link-quem-somos">Quem somos</a>
+      <a href="#combos">Combos</a>
       <a href="#produtos" class="botao botao-latao">Suplementos</a>
       <a href="#vestimentas" class="botao botao-off-white">Vestimentas</a>
     </nav>
@@ -53,7 +55,10 @@
   <section class="sec sec--cream" id="produtos">
     <div class="container">
       <div class="photo-banner photo-banner--rev banner-sup">
-        <img class="bg" src="imagem/banner-sessão3-suplementos/mobile-Masterpiece,_best_quality,_8K_resolution,_e9b725d0-Recuperado.png" alt="">
+        <picture class="bg">
+          <source media="(max-width: 600px)" srcset="imagem/banner-sessão3-suplementos/banner-produtos-suplementos-mobile.png">
+          <img src="imagem/banner-sessão3-suplementos/banner-produtos-suplementos-desk.png" alt="">
+        </picture>
         <div class="banner-sup-content">
           <span class="chip"><svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.828 8.9 8.9 1.827a4 4 0 1 1 5.657 5.657l-7.07 7.071A4 4 0 1 1 1.827 8.9Z"></path><path fill="var(--orange)" d="M10.956 9.671 13.849 6.778a3 3 0 1 0-4.243-4.242L6.713 5.429z"></path></svg>Pardus Suplementos</span>
           <h2>Dois produtos. Zero preparo.</h2>
@@ -92,7 +97,10 @@
   <section class="sec sec--yellow creatine-wrap" id="creatina">
     <div class="container">
       <div class="photo-banner photo-banner--rev banner-crea">
-        <img class="bg" src="imagem/banner creatina/png-banner-site-creatina-1440x716.png" alt="">
+        <picture class="bg">
+          <source media="(max-width: 600px)" srcset="imagem/banner%20creatina/banner-creatina-mobile.png">
+          <img src="imagem/banner creatina/banner-creatina-desk e tablet.png" alt="">
+        </picture>
         <div class="banner-crea-content">
           <span class="chip"><svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.828 8.9 8.9 1.827a4 4 0 1 1 5.657 5.657l-7.07 7.071A4 4 0 1 1 1.827 8.9Z"></path><path fill="var(--orange)" d="M10.956 9.671 13.849 6.778a3 3 0 1 0-4.243-4.242L6.713 5.429z"></path></svg>Pardus Suplementos</span>
           <h2>Abre. Mastiga. Segue o dia.</h2>
@@ -108,18 +116,29 @@
       <h2>Combos</h2>
       <p class="note" id="aviso-venda">Ainda não disponível para venda.</p>
     </div>
-    <div class="offer-rail" tabindex="0" aria-label="Combos e produtos">
-      <article class="offer-card"><div class="offer-media"><span class="tag">Unidade</span><img src="imagem/card-vendas-sessão-06/creatina.png" alt="Pote de creatina em pastilha" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Creatina</span><h3 class="offer-name">Pastilha sabor laranja</h3><p class="offer-detail">30 porções, R$ 1,66 cada</p><p class="offer-price">R$ 49,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
-      <article class="offer-card"><div class="offer-media"><span class="tag">Unidade</span><img src="imagem/card-vendas-sessão-06/bombom.png" alt="Caixa de bombons Pardus" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Bombom</span><h3 class="offer-name">Chocolate, morango e maracujá</h3><p class="offer-detail">14 unidades, R$ 4,99 cada</p><p class="offer-price">R$ 69,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
-      <article class="offer-card"><div class="offer-media"><span class="tag">Combo</span><img src="imagem/card-vendas-sessão-06/combo creatina + bombom.png" alt="Combo Rotina: creatina e bombom" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Combo Rotina</span><h3 class="offer-name">Creatina + bombom</h3><p class="offer-detail">Economia de R$ 9,90</p><p class="offer-price">R$ 109,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
-      <article class="offer-card"><div class="offer-media"><span class="tag">Combo</span><img src="imagem/card-vendas-sessão-06/combo creatina + bombom 2x.png" alt="Combo Mensal: creatina e duas caixas de bombom" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Combo Mensal</span><h3 class="offer-name">Creatina + 2 caixas de bombom</h3><p class="offer-detail">Economia de R$ 14,80</p><p class="offer-price">R$ 174,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
+    <div class="offer-carousel">
+      <button class="offer-arrow offer-arrow--prev" type="button" aria-label="Ver cards anteriores" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+      <div class="offer-rail" tabindex="0" aria-label="Combos e produtos">
+        <article class="offer-card"><div class="offer-media"><span class="tag">Unidade</span><img src="imagem/card-vendas-sessão-06/creatina.png" alt="Pote de creatina em pastilha" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Creatina</span><h3 class="offer-name">Pastilha sabor laranja</h3><p class="offer-detail">30 porções, R$ 1,66 cada</p><p class="offer-price">R$ 49,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
+        <article class="offer-card"><div class="offer-media"><span class="tag">Unidade</span><img src="imagem/card-vendas-sessão-06/bombom.png" alt="Caixa de bombons Pardus" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Bombom</span><h3 class="offer-name">Chocolate, morango e maracujá</h3><p class="offer-detail">14 unidades, R$ 4,99 cada</p><p class="offer-price">R$ 69,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
+        <article class="offer-card"><div class="offer-media"><span class="tag">Combo</span><img src="imagem/card-vendas-sessão-06/combo creatina + bombom.png" alt="Combo Rotina: creatina e bombom" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Combo Rotina</span><h3 class="offer-name">Creatina + bombom</h3><p class="offer-detail">Economia de R$ 9,90</p><p class="offer-price">R$ 109,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
+        <article class="offer-card"><div class="offer-media"><span class="tag">Combo</span><img src="imagem/card-vendas-sessão-06/combo creatina + bombom 2x.png" alt="Combo Mensal: creatina e duas caixas de bombom" loading="lazy"></div><div class="offer-content"><span class="offer-cat">Combo Mensal</span><h3 class="offer-name">Creatina + 2 caixas de bombom</h3><p class="offer-detail">Economia de R$ 14,80</p><p class="offer-price">R$ 174,90</p><a class="btn btn--wide" href="#contato" aria-describedby="aviso-venda">Comprar agora</a></div></article>
+      </div>
+      <button class="offer-arrow offer-arrow--next" type="button" aria-label="Ver próximos cards">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
     </div>
   </section>
 
   <section class="sec sec--cream apparel" id="vestimentas">
     <div class="container">
       <div class="photo-banner photo-banner--rev banner-app">
-        <img class="bg" src="imagem/banner-vestimenta/v2-BJJ_gi_and_belt_layout_533a5dc8_2K Firefly Upscaler escala 2x.png" alt="">
+        <picture class="bg">
+          <source media="(max-width: 600px)" srcset="imagem/banner-vestimenta/banner-vestimenta-mobile.png">
+          <img src="imagem/banner-vestimenta/banner-vestimenta-desk e tablet.png" alt="">
+        </picture>
         <div>
           <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7h18v5H3z"></path><path d="M10 7v5m4-5v5M12 12v8l-3-2v-5"></path></g></svg>Pardus Vestimentas</span>
           <h2>Seu treino não termina na nutrição.</h2>
@@ -168,9 +187,21 @@
   <div class="container">
     <div class="footer-strip"><h2>MENOS PREPARO, MAIS TREINO.</h2><a class="btn" href="#combos">VER COMBOS</a></div>
     <div class="footer-grid">
-      <div><h3>SOBRE A PARDUS</h3><p>Marca esportiva para quem treina musculação e jiu-jitsu. Suplementos e vestimentas pensados para tirar o atrito da rotina.</p><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div></div>
-      <nav aria-label="Rodapé"><h3>NAVEGAÇÃO</h3><ul><li><a href="#inicio">Início</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#combos">Combos</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#vestimentas">Pardus Vestimentas</a></li></ul></nav>
-      <div><h3>CONTATO</h3><p>São Paulo, SP<br><a href="mailto:Pardus.suplementos@gmail.com">Pardus.suplementos@gmail.com</a><br><a href="tel:+5511955598789">(11) 95559-8789</a></p>
+      <div>
+        <h3 class="footer-about-heading">SOBRE A PARDUS</h3>
+        <p>Marca esportiva para quem treina musculação e jiu-jitsu. Suplementos e vestimentas pensados para tirar o atrito da rotina.</p>
+        <div class="social-icons" role="group" aria-label="Redes sociais">
+          <span class="social-icon social-icon--instagram" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"></circle></svg></span>
+          <span class="social-icon social-icon--facebook" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.7 21v-7.4h2.5l.4-2.9h-2.9V8.8c0-.8.3-1.4 1.5-1.4h1.5V4.8c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.5-4 4.2v1.8H8v2.9h2.4V21h3.3Z"></path></svg></span>
+          <span class="social-icon social-icon--tiktok" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v10.4a4.8 4.8 0 1 1-3.2-4.55v3.4a1.6 1.6 0 1 0 0 1.16V3h3.2Zm0 0h3.2c.4 2.1 1.6 3.3 3.5 3.7v3.1c-2.8-.2-5.1-1.7-6.7-4.1V3Z"></path></svg></span>
+        </div>
+      </div>
+      <nav aria-label="Rodapé"><h3>NAVEGAÇÃO</h3><ul><li><a href="#inicio">Início</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#produtos">Suplementos</a></li><li><a href="#combos">Combos</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#vestimentas">Vestimentas</a></li></ul></nav>
+      <div><h3>CONTATO</h3><address class="footer-contact">
+          <span class="footer-contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>São Paulo, SP</span></span>
+          <a class="footer-contact-item" href="mailto:Pardus.suplementos@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Pardus.suplementos@gmail.com</span></a>
+          <a class="footer-contact-item" href="tel:+5511955598789"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7a2 2 0 0 1 1.72 2.04Z"></path></svg><span>(11) 95559-8789</span></a>
+        </address>
         <form class="news" action="mailto:Pardus.suplementos@gmail.com" method="post" enctype="text/plain">
           <label class="sr" for="news-email" style="position:absolute;left:-999px">Seu e-mail</label>
           <input id="news-email" name="newsletter" type="email" placeholder="Seu e-mail" required autocomplete="email">
@@ -179,7 +210,7 @@
         </form>
       </div>
     </div>
-    <div class="legal"><span>© 2026 PARDUS. TODOS OS DIREITOS RESERVADOS.</span><span>AVISO LEGAL</span><span>POLÍTICA DE PRIVACIDADE</span><span>TERMOS DE USO</span></div>
+    <div class="legal"><img class="footer-logo footer-logo--legal" src="imagem/logos/logo-branco.svg" alt="Pardus"><span>© 2026 PARDUS. TODOS OS DIREITOS RESERVADOS.</span><span>AVISO LEGAL</span><span>POLÍTICA DE PRIVACIDADE</span><span>TERMOS DE USO</span></div>
     <p class="academic">Projeto acadêmico. Produto conceitual, ainda não disponível para venda.</p>
   </div>
 </footer>
@@ -206,12 +237,49 @@
   var toggle=document.querySelector('.menu-toggle');
   var menu=document.querySelector('.menu');
   if(!header||!toggle||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a[href^="#"]'));
+  var secoes=[
+    {id:'inicio',href:'#inicio'},
+    {id:'quem-somos',href:'#quem-somos'},
+    {id:'produtos',href:'#produtos'},
+    {id:'bombom',href:'#produtos'},
+    {id:'creatina',href:'#produtos'},
+    {id:'combos',href:'#combos'},
+    {id:'vestimentas',href:'#vestimentas'},
+    {id:'duvidas',href:null},
+    {id:'contato',href:null}
+  ].map(function(item){
+    return {
+      element:document.getElementById(item.id),
+      link:item.href?menu.querySelector('a[href="'+item.href+'"]'):null
+    };
+  });
 
   var atualizarHeader=function(){
     header.classList.toggle('rolando',window.scrollY>24);
   };
-  window.addEventListener('scroll',atualizarHeader,{passive:true});
-  atualizarHeader();
+  var atualizarNavegacao=function(){
+    var limite=header.getBoundingClientRect().bottom+24;
+    var ativo=null;
+    secoes.forEach(function(secao){
+      if(secao.element&&secao.element.getBoundingClientRect().top<=limite){
+        ativo=secao.link;
+      }
+    });
+    links.forEach(function(link){
+      var selecionado=link===ativo;
+      link.classList.toggle('is-active',selecionado);
+      if(selecionado)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  var atualizarEstado=function(){
+    atualizarHeader();
+    atualizarNavegacao();
+  };
+  window.addEventListener('scroll',atualizarEstado,{passive:true});
+  window.addEventListener('resize',atualizarNavegacao);
+  atualizarEstado();
 
   toggle.addEventListener('click',function(){
     var aberto=menu.classList.toggle('aberto');
@@ -227,6 +295,51 @@
       toggle.setAttribute('aria-expanded','false');
       toggle.setAttribute('aria-label','Abrir menu');
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var rail=document.querySelector(".offer-rail");
+  var previous=document.querySelector(".offer-arrow--prev");
+  var next=document.querySelector(".offer-arrow--next");
+  if(!rail||!previous||!next)return;
+
+  var updateControls=function(){
+    var maxScroll=rail.scrollWidth-rail.clientWidth;
+    previous.disabled=rail.scrollLeft<=1;
+    next.disabled=rail.scrollLeft>=maxScroll-1;
+  };
+  var scrollByCard=function(direction){
+    var card=rail.querySelector(".offer-card");
+    if(!card)return;
+    var gap=parseFloat(getComputedStyle(rail).columnGap)||0;
+    rail.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:"smooth"});
+  };
+
+  previous.addEventListener("click",function(){scrollByCard(-1)});
+  next.addEventListener("click",function(){scrollByCard(1)});
+  rail.addEventListener("scroll",updateControls,{passive:true});
+  window.addEventListener("resize",updateControls);
+  updateControls();
+})();
+</script>
+<script>
+(function(){
+  if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+
+  var targets=document.querySelectorAll(".about-media,.photo-banner,.flavor-media,.flavor-copy,.offer-card,.faq-item,.contact-card,.footer-strip,.footer-grid>div");
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting)return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  },{threshold:.14,rootMargin:"0px 0px -5% 0px"});
+
+  targets.forEach(function(target){
+    target.classList.add("reveal-on-scroll");
+    observer.observe(target);
   });
 })();
 </script>
