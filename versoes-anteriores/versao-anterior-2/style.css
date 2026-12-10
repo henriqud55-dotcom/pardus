@@ -1,0 +1,179 @@
+/* Importando suas fontes para garantir que renderizem corretamente */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;900&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #fcfcfc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Container Principal */
+.portfolio-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 100%;
+    padding: 40px;
+    gap: 60px;
+}
+
+/* Escondendo os botões que controlam a lógica */
+input[type="radio"] {
+    display: none;
+}
+
+/* =================================================
+   TEXTOS (ESQUERDA) - COM NOVA ANIMAÇÃO
+   ================================================= */
+.portfolio-text {
+    flex: 1;
+    max-width: 480px;
+    min-height: 350px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* 
+   AQUI ESTÁ O SEGREDO DO TEXTO:
+   Em vez de display: none, usamos altura zero e opacidade zero.
+   Isso permite que o CSS crie uma transição super suave.
+*/
+.text-content {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transform: translateX(-30px); /* Texto começa um pouco para a esquerda */
+    
+    /* Transição suave para o fade e o movimento */
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), max-height 0.6s ease;
+}
+
+.text-content h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #111;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.text-content p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.btn-portfolio {
+    display: inline-block;
+    padding: 16px 36px;
+    background-color: #7a7a7a;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+    width: fit-content;
+}
+
+.btn-portfolio:hover {
+    background-color: #111;
+}
+
+/* =================================================
+   CARDS (DIREITA) - COM NOVA ANIMAÇÃO
+   ================================================= */
+.portfolio-cards {
+    flex: 1;
+    position: relative;
+    height: 550px;
+    min-width: 550px;
+}
+
+/* Estilo Base dos Cards */
+.card {
+    position: absolute;
+    width: 420px;
+    height: 290px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    filter: brightness(0.4); 
+    
+    /* Separamos as transições para garantir que o movimento não engasgue */
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), 
+                filter 0.5s ease, 
+                box-shadow 0.6s ease;
+}
+
+/* Efeito de hover sutil nas imagens de trás para convidar ao clique */
+.card:hover {
+    transform: translateY(-5px);
+    filter: brightness(0.6);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-1 { top: 0; right: 0; z-index: 1; }
+.card-2 { top: 120px; right: 60px; z-index: 2; }
+.card-3 { top: 240px; right: 120px; z-index: 3; }
+.card-4 { top: 240px; right: 120px; z-index: 3; }
+
+
+/* =================================================
+   GATILHOS DE ANIMAÇÃO (QUANDO CLICADO)
+   ================================================= */
+
+/* 1. Anima o TEXTO correspondente (cresce, aparece e desliza para o lugar) */
+#projeto-1:checked ~ .portfolio-text .content-1,
+#projeto-2:checked ~ .portfolio-text .content-2,
+#projeto-3:checked ~ .portfolio-text .content-3, 
+#projeto-4:checked ~ .portfolio-text .content-3 {
+    max-height: 400px; /* Abre espaço para o texto */
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0); /* Volta para a posição original */
+}
+
+/* 2. Anima a IMAGEM correspondente (salta para frente, ganha brilho e sombra) */
+#projeto-1:checked ~ .portfolio-cards .card-1,
+#projeto-2:checked ~ .portfolio-cards .card-2,
+#projeto-3:checked ~ .portfolio-cards .card-3, 
+#projeto-3:checked ~ .portfolio-cards .card-4 {
+    filter: brightness(1);
+    z-index: 10;
+    transform: scale(1.08) translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
