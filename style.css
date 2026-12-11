@@ -153,8 +153,32 @@ a{color:inherit}button,input,textarea{font:inherit}
 .contact .head{text-align:center;margin-bottom:28px}.contact-card{width:min(720px,100%);margin-inline:auto;padding:clamp(20px,5vw,48px);border-radius:5px 38px 5px 38px;background:#fff;color:var(--ink)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact-grid .full{grid-column:1/-1}.contact-grid label{display:block;margin-bottom:5px;font-size:.85rem;font-weight:600}.contact-card input:not([type=checkbox]),.contact-card textarea{width:100%;min-height:48px;padding:.75rem 1rem;border:1px solid #cfcac0;border-radius:8px}.contact-card textarea{min-height:140px;resize:vertical}.check{display:flex;align-items:flex-start;gap:.6rem;font-size:.8rem}.check input{width:20px;height:20px;flex:none}.contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:20px;font-size:.85rem}
 
 /* Rodapé */
+.news-status,.contact-status{margin:8px 0 0;font-size:.85rem;line-height:1.4}
+.success-dialog{width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);padding:0;overflow:visible;border:0;background:transparent;color:#fff}
+.success-dialog::backdrop{background:rgba(8,8,8,.64);backdrop-filter:blur(7px);animation:success-backdrop-in .4s ease-out both}
+.success-dialog__card{position:relative;display:grid;justify-items:center;gap:12px;max-height:calc(100vh - 32px);overflow-y:auto;padding:clamp(28px,6vw,40px);border:1px solid rgba(255,255,255,.18);border-radius:5px 38px 5px 38px;background:var(--black);box-shadow:0 24px 80px rgba(0,0,0,.4);text-align:center;animation:success-card-in .5s cubic-bezier(.16,1,.3,1) both;transition:transform .25s ease,box-shadow .25s ease}
+.success-dialog__card:hover{transform:translateY(-3px);box-shadow:0 28px 90px rgba(0,0,0,.5)}
+.success-dialog__logo{width:128px;height:auto;margin:0 0 6px}
+.success-dialog__close{position:absolute;top:12px;right:12px;display:grid;width:40px;height:40px;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:background-color .2s,transform .2s}
+.success-dialog__close:hover{transform:rotate(90deg);background:var(--orange)}
+.success-dialog__close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.success-dialog__spinner{display:none;width:72px;height:72px;border:3px solid rgba(247,246,102,.22);border-top-color:var(--yellow);border-radius:50%;animation:success-spinner .8s linear infinite}
+.success-dialog.is-sending .success-dialog__spinner{display:block}
+.success-dialog__check{display:none;width:72px;height:72px;place-items:center;border:2px solid var(--yellow);border-radius:50%;background:rgba(247,246,102,.08);color:var(--yellow);animation:success-check-pop .45s .2s cubic-bezier(.16,1,.3,1) both}
+.success-dialog.is-success .success-dialog__check{display:grid}
+.success-dialog__check svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.success-dialog__check path{stroke-dasharray:30;stroke-dashoffset:30;animation:success-check-draw .5s .45s ease-out forwards}
+.success-dialog__card h2{margin:4px 0 0;color:var(--yellow);font-family:var(--heading);font-size:clamp(1.5rem,5vw,2rem);line-height:1.15}
+.success-dialog__card p{max-width:34ch;margin:0 0 8px}
+.success-dialog__action{min-height:44px}
+@keyframes success-backdrop-in{from{background:rgba(8,8,8,0);backdrop-filter:blur(0)}to{background:rgba(8,8,8,.64);backdrop-filter:blur(7px)}}
+@keyframes success-card-in{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(12px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes success-check-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes success-check-draw{to{stroke-dashoffset:0}}
+@keyframes success-spinner{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .site-footer{display:flow-root;padding-bottom:24px;background:var(--black);color:#fff}.footer-strip{min-height:214px;margin-block:24px;padding:32px 48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;border-radius:5px 38px 5px 38px;background:var(--yellow);color:var(--ink)}.footer-strip h2{margin:0;font-size:clamp(24px,3vw,38px)}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1.1fr;gap:36px}.footer-grid h3{margin-bottom:12px;font-family:var(--heading);font-size:.8rem}.footer-grid .footer-about-heading{font-size:.92rem;line-height:1.2}.footer-grid p,.footer-grid li,.footer-grid a{font-size:.85rem}.footer-grid ul{margin:0;padding:0;list-style:none}.footer-grid li::before{content:"> ";color:var(--orange)}.footer-logo{display:block;width:140px;height:auto;margin:0 0 16px}.social-icons{display:flex;align-items:center;gap:12px;margin:16px 0 0}.social-icon{display:grid;width:36px;height:36px;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:#fff}.social-icon svg{display:block;width:19px;height:19px}.social-icon--instagram svg{fill:none;stroke:currentColor;stroke-width:1.8}.social-icon--facebook svg,.social-icon--tiktok svg{fill:currentColor}.footer-contact{display:grid;gap:8px;margin:0 0 14px;font-style:normal}.footer-contact-item{min-width:0;display:flex;align-items:flex-start;gap:8px;line-height:1.45}.footer-contact-item svg{width:17px;height:17px;flex:none;margin-top:1px;fill:none;stroke:var(--orange);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.news{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}.news input{min-height:44px;padding:.5rem 0;border:0;border-bottom:1px solid #fff;border-radius:0;background:transparent;color:#fff}.news input::placeholder{color:rgba(255,255,255,.82);opacity:1;font:400 .95rem/1.5 var(--body);letter-spacing:normal}.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;margin-top:28px;padding-top:16px;border-top:2px solid var(--orange);color:#aaa;font-size:.7rem}.academic{text-align:center;margin-top:12px;color:#aaa;font-size:.7rem}
-.hero h1,.footer-strip h2{font-family:var(--heading);font-weight:400}.legal{align-items:center}.footer-logo--legal{width:112px;flex:none;margin:0 12px 0 0}
+.hero h1{font-family:var(--heading);font-weight:400}.footer-strip h2{font-family:"Paytone One",sans-serif;font-weight:400}.legal{align-items:center}.footer-logo--legal{width:112px;flex:none;margin:0 12px 0 0}
 
 @media (max-width:900px){
   :root{--gutter:clamp(20px,7vw,56px)}
@@ -167,7 +191,8 @@ a{color:inherit}button,input,textarea{font:inherit}
 }
 
 @media (max-width:600px){
-  html{scroll-padding-top:80px}.sec{padding-block:44px}.container{width:calc(100% - 32px)}
+  html{scroll-padding-top:80px}.about{overflow-x:clip}.sec{padding-block:44px}.container{width:calc(100% - 32px)}
+  .banner-app>div:last-child .btn{width:100%;white-space:nowrap;font-size:clamp(.75rem,3.8vw,.9rem);padding:.75rem 2.5rem .75rem .625rem}
   .cabecalho{top:12px;width:calc(100% - 24px)}
   .hero{min-height:100svh;height:100svh;padding:110px 0 42px;display:flex;align-items:flex-end}.hero h1{font-size:clamp(42px,13vw,62px)}
   .about-grid{gap:28px}.about-media{width:calc(100% - 24px);margin:38px 28px 52px 12px}.about-media img{height:clamp(330px,96vw,390px);object-position:20% 20%;border-radius:5px 48px 5px 48px}.about-media::before{top:8px;right:-8px;bottom:-8px;left:8px;border-radius:48px 5px 48px 5px}.about-media::after{right:-28px;bottom:-42px;width:190px}.about-media .mancha-sup{top:-42px;left:-38px;width:190px}.about h2{font-size:40px}.about p{font-size:18px}
@@ -190,6 +215,8 @@ a{color:inherit}button,input,textarea{font:inherit}
 @media (prefers-reduced-motion:reduce){
   .btn,.btn::before,.btn::after,.cabecalho .menu .botao::before,.reveal-on-scroll,.offer-card{transition:none}
   .btn:hover,.btn:focus-visible,.btn:hover::before,.btn:focus-visible::before,.btn:hover::after,.btn:focus-visible::after,.cabecalho .menu .botao:hover::before,.cabecalho .menu .botao:focus-visible::before,.offer-card:hover,.offer-card.reveal-on-scroll.is-visible:hover{transform:none}
+  .success-dialog::backdrop,.success-dialog__card,.success-dialog__check,.success-dialog__check path,.success-dialog__spinner,.success-dialog__close{animation:none;transition:none}
+  .success-dialog__card:hover,.success-dialog__close:hover{transform:none}
 }
 @media (max-width:360px){
   .banner-crea{min-height:731px}.banner-crea .bg{top:136px;height:calc(100% - 136px)}.banner-crea-content{gap:12px}
